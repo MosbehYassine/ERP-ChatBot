@@ -1,0 +1,138 @@
+/* ===== HTML & Body ===== */
+html, body {
+    height: 100%; /* Indispensable pour centrer verticalement */
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #012a5b, #034a8f); /* S'inspire du header du chat */
+}
+
+/* ===== Body ===== */
+body {
+    display: flex;
+    justify-content: center; /* centrer horizontalement */
+    align-items: center;     /* centrer verticalement */
+}
+
+/* ===== Container ===== */
+.login-container {
+    background: #ffffff;
+    padding: 45px; /* Légèrement augmenté */
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15); /* Ombre plus prononcée */
+    width: 360px; /* Légèrement plus large */
+    max-width: 90%;
+    text-align: center;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+/* ===== Animation d’entrée ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== Titre ===== */
+.login-container h2 {
+    margin-bottom: 28px; /* Espacement ajusté */
+    color: #333333; /* Texte plus foncé */
+    font-size: 28px; /* Plus grand */
+    font-weight: 700; /* Plus gras */
+}
+
+/* ===== Form ===== */
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== Form group ===== */
+.form-group {
+    margin-bottom: 22px; /* Espacement ajusté */
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 8px; /* Espacement ajusté */
+    color: #555555;
+    font-weight: 500; /* Légèrement plus gras */
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 16px; /* Padding ajusté */
+    border: 1px solid #e9ecef; /* Bordure plus douce */
+    border-radius: 10px; /* Rayon plus grand */
+    font-size: 15px; /* Taille de police légèrement augmentée */
+    transition: all 0.3s ease;
+    box-sizing: border-box; /* Assure que le padding n'augmente pas la largeur */
+}
+
+.form-group input:focus {
+    border-color: #ff8c00; /* Couleur d'accentuation */
+    box-shadow: 0 0 0 3px rgba(255, 140, 0, 0.2); /* Ombre de focus plus douce */
+    outline: none;
+}
+
+/* ===== Bouton ===== */
+button {
+    padding: 14px; /* Padding augmenté */
+    border: none;
+    border-radius: 10px; /* Rayon plus grand */
+    background: linear-gradient(135deg, #ff8c00, #e67e00); /* Dégradé inspiré de la chatbox */
+    color: white;
+    font-size: 17px; /* Plus grand */
+    font-weight: 600; /* Plus gras */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 140, 0, 0.2); /* Ombre pour le bouton */
+}
+
+button:hover {
+    background: linear-gradient(135deg, #e67e00, #ff8c00);
+    box-shadow: 0 6px 20px rgba(255, 140, 0, 0.3); /* Ombre au survol */
+    transform: translateY(-2px); /* Léger effet de soulèvement */
+}
+
+/* ===== État désactivé ===== */
+button:disabled {
+    background: #cccccc;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+/* ===== Message d'erreur ===== */
+.error {
+    margin-top: 15px; /* Espacement ajusté */
+    color: #e74c3c;
+    font-size: 14px;
+    text-align: center; /* Centré pour une meilleure visibilité */
+}
+
+/* ===== Lien d’inscription ===== */
+.signup-link {
+    margin-top: 25px; /* Espacement ajusté */
+    font-size: 14px;
+    color: #555555;
+}
+
+.signup-link a {
+    color: #012a5b; /* Couleur primaire du chat pour les liens */
+    font-weight: 600; /* Plus gras */
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.signup-link a:hover {
+    color: #ff8c00; /* Couleur secondaire du chat au survol */
+    text-decoration: underline; /* Souligner au survol */
+}

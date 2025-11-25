@@ -1,0 +1,143 @@
+/* ===== HTML & Body ===== */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #012a5b, #034a8f);
+}
+
+/* ===== Body ===== */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ===== Container ===== */
+.login-container { /* Renommé en .signup-container si c'est spécifique à l'inscription, mais je garde "login-container" comme dans votre exemple pour la cohérence */
+    background: #ffffff;
+    padding: 45px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    width: 360px;
+    max-width: 90%;
+    text-align: center;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+/* ===== Logo (si applicable) ===== */
+.divalto-logo {
+    width: 120px; /* Plus grand */
+    margin-bottom: 25px; /* Espacement ajusté */
+}
+
+/* ===== Animation d’entrée ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== Titre ===== */
+.login-container h2 {
+    margin-bottom: 28px;
+    color: #333333;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* ===== Form ===== */
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== Form group ===== */
+.form-group {
+    margin-bottom: 22px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #555555;
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #e9ecef;
+    border-radius: 10px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.form-group input:focus {
+    border-color: #ff8c00;
+    box-shadow: 0 0 0 3px rgba(255, 140, 0, 0.2);
+    outline: none;
+}
+
+/* ===== Bouton ===== */
+button {
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #ff8c00, #e67e00);
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 140, 0, 0.2);
+}
+
+button:hover {
+    background: linear-gradient(135deg, #e67e00, #ff8c00);
+    box-shadow: 0 6px 20px rgba(255, 140, 0, 0.3);
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    background: #cccccc;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+/* ===== Message d'erreur ===== */
+.error {
+    margin-top: 15px;
+    color: #e74c3c;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* ===== Lien ===== */
+.signup-link {
+    margin-top: 25px;
+    font-size: 14px;
+    color: #555555;
+}
+
+.signup-link a {
+    color: #012a5b;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.signup-link a:hover {
+    color: #ff8c00;
+    text-decoration: underline;
+}

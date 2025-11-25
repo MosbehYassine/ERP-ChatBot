@@ -1,0 +1,372 @@
+/* Variables CSS Divalto */
+:root {
+  --sidebar-bg: #012a5b;
+  --sidebar-gradient: linear-gradient(180deg, #012a5b 0%, #023874 100%);
+  --sidebar-accent: #ff8c00;
+  --sidebar-text: #ffffff;
+  --sidebar-hover: rgba(255, 140, 0, 0.15);
+  --sidebar-active: rgba(255, 140, 0, 0.25);
+  --sidebar-border: rgba(255, 140, 0, 0.4);
+  --shadow-divalto: rgba(1, 42, 91, 0.3);
+}
+
+/* Styles généraux de la sidebar */
+.sidenav {
+  background: linear-gradient(180deg, #012a5b 0%, #023874 100%);
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  /*position: fixed;
+  z-index: 1000;
+  top: 0;
+  left: 0;*/
+  width: 17rem;
+  height: 100vh;
+  box-shadow: 
+    0.25rem 0 2rem rgba(1, 42, 91, 0.3),
+    inset -1px 0 0 rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  border-right: 3px solid #ff8c00;
+  overflow: hidden;
+}
+
+.sidenav::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(255, 140, 0, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.sidenav-collapsed {
+  width: 5.5rem;
+}
+
+/* Header de la sidebar */
+.sidenav .logo-container {
+  display: flex;
+  align-items: center;
+  padding: 1.5rem 1.5rem 1rem 1.5rem;
+  width: 90%;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.sidenav .logo-container::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 1.5rem;
+  right: 1.5rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent,#ff8c00, transparent);
+}
+
+.sidenav .logo-container .logo {
+  background: linear-gradient(135deg, #ff8c00, #ff6b00);
+  text-align: center;
+  width: 3.5rem;
+  min-width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5em;
+  font-weight: 800;
+  color: #fff;
+  cursor: pointer;
+  border: none;
+  box-shadow: 
+    0 4px 15px rgba(255, 140, 0, 0.4),
+    0 0 0 2px rgba(255, 255, 255, 0.1) inset;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.sidenav .logo-container .logo::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.sidenav .logo-container .logo:hover::before {
+  left: 100%;
+}
+
+.sidenav .logo-container .logo:hover {
+  transform: translateY(-2px) rotate(5deg);
+  box-shadow: 
+    0 6px 20px rgba(255, 140, 0, 0.5),
+    0 0 0 2px rgba(255, 255, 255, 0.2) inset;
+}
+
+.sidenav .logo-container .logo-text {
+  margin-left: 1.2rem;
+  font-size: 1.4em;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: linear-gradient(135deg, #ffffff, #e3f2fd);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transition: all 0.3s ease;
+}
+
+.sidenav-collapsed .logo-text {
+  opacity: 0;
+  width: 0;
+  margin-left: 0;
+}
+
+.sidenav .logo-container .btn-close {
+  margin-left: auto;
+  cursor: pointer;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.sidenav .logo-container .btn-close:hover {
+  background: rgba(255, 140, 0, 0.2);
+  border-color: #ff8c00;
+  transform: rotate(90deg);
+}
+
+.sidenav .logo-container .btn-close .fa-times {
+  color: #ffffff;
+  font-size: 1.1em;
+  transition: all 0.3s ease;
+}
+
+.sidenav .logo-container .btn-close:hover .fa-times {
+  color: #ff8c00;
+}
+
+/* Navigation */
+.sidenav-nav {
+  list-style: none;
+  padding: 0 rem;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  cursor: pointer;
+  overflow-y: auto;
+  overflow-x: hidden;
+  gap: 0.5rem;
+}
+
+/* Scrollbar Divalto */
+.sidenav-nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidenav-nav::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+.sidenav-nav::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #ff8c00, #ff6b00);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidenav-nav::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #ff6b00, #ff8c00);
+}
+
+/* Items de navigation */
+.sidenav-nav .sidenav-nav-item {
+  width: 100%;
+}
+
+.sidenav-nav .sidenav-nav-item .sidenav-nav-link {
+  display: flex;
+  align-items: center;
+  height: 3.5rem;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 12px;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  padding: 0 1rem;
+  border: 2px solid transparent;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(5px);
+  position: relative;
+  overflow: hidden;
+}
+
+.sidenav-nav .sidenav-nav-item .sidenav-nav-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.6s;
+}
+
+.sidenav-nav .sidenav-nav-item .sidenav-nav-link:hover::before {
+  left: 100%;
+}
+
+.sidenav-nav .sidenav-nav-item .sidenav-nav-link .sidenav-link-icon {
+  font-size: 1.3em;
+  width: 2.8rem;
+  min-width: 2.8rem;
+  text-align: center;
+  line-height: 1;
+  transition: all 0.3s ease;
+}
+
+.sidenav-nav .sidenav-nav-item .sidenav-nav-link .sidenav-link-text {
+  margin-left: 1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.sidenav-collapsed .sidenav-link-text {
+  opacity: 0;
+  width: 0;
+  margin-left: 0;
+}
+
+/* État hover */
+.sidenav-nav .sidenav-nav-item .sidenav-nav-link:hover {
+  background: rgba(255, 140, 0, 0.15);
+  border-color: rgba(255, 140, 0, 0.4);
+  transform: translateX(5px);
+  box-shadow: 
+    0 4px 15px rgba(1, 42, 91, 0.3),
+    0 0 0 1px rgba(255, 140, 0, 0.3);
+}
+
+.sidenav-nav .sidenav-nav-item .sidenav-nav-link:hover .sidenav-link-icon {
+  transform: scale(1.1);
+  color: #ff8c00;
+}
+
+/* État actif */
+.sidenav-nav .sidenav-nav-item .sidenav-nav-link.active {
+  background: rgba(255, 140, 0, 0.25);
+  border-color: #ff8c00;
+  box-shadow: 
+    0 6px 20px rgba(255, 140, 0, 0.4),
+    0 0 0 2px rgba(255, 140, 0, 0.2) inset;
+  transform: translateX(8px);
+}
+
+.sidenav-nav .sidenav-nav-item .sidenav-nav-link.active .sidenav-link-icon,
+.sidenav-nav .sidenav-nav-item .sidenav-nav-link.active .sidenav-link-text {
+  color: #ff8c00;
+  font-weight: 600;
+}
+
+.sidenav-nav .sidenav-nav-item .sidenav-nav-link.active::after {
+  content: '';
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  background: #ff8c00;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+  box-shadow: 0 0 10px #ff8c00;
+}
+
+/* Bouton Nouvelle Conversation (premier élément) */
+.sidenav-nav .sidenav-nav-item:first-child .sidenav-nav-link {
+  background: linear-gradient(135deg, rgba(255, 140, 0, 0.2), rgba(255, 140, 0, 0.1));
+  border: 2px dashed rgba(255, 140, 0, 0.4);
+  margin-bottom: 1rem;
+}
+
+.sidenav-nav .sidenav-nav-item:first-child .sidenav-nav-link:hover {
+  background: linear-gradient(135deg, rgba(255, 140, 0, 0.3), rgba(255, 140, 0, 0.2));
+  border: 2px dashed #ff8c00;
+  transform: translateY(-2px);
+}
+
+.sidenav-nav .sidenav-nav-item:first-child .sidenav-nav-link .sidenav-link-icon {
+  color: #ff8c00;
+}
+
+/* Animation de pulse pour les éléments actifs */
+@keyframes pulse {
+  0%, 100% { 
+    opacity: 1; 
+    transform: translateY(-50%) scale(1);
+  }
+  50% { 
+    opacity: 0.7; 
+    transform: translateY(-50%) scale(1.2);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidenav {
+    width: 100%;
+    height: auto;
+    position: relative;
+    border-right: none;
+    border-bottom: 3px solid #ff8c00;
+  }
+  
+  .sidenav-collapsed {
+    width: 100%;
+    height: auto;
+  }
+  
+  .sidenav-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 0.5rem;
+  }
+  
+  .sidenav-nav .sidenav-nav-item {
+    flex-shrink: 0;
+  }
+  
+  .sidenav-nav .sidenav-nav-item .sidenav-nav-link {
+    height: auto;
+    min-height: 3.5rem;
+    padding: 0.75rem;
+  }
+  
+  .sidenav-nav .sidenav-nav-item:first-child {
+    margin-bottom: 0;
+  }
+}

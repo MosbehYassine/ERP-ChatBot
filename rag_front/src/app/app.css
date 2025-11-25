@@ -1,0 +1,22 @@
+.main-layout {
+  display: flex; /* Active Flexbox pour aligner les enfants */
+  height: 100vh; /* Prend toute la hauteur de la vue */
+  width: 100vw;  /* Prend toute la largeur de la vue */
+  overflow: hidden; /* Empêche le défilement général si le contenu déborde */
+  background: linear-gradient(135deg, #A9A9A9 0%, #FF8C00 100%);
+}
+
+.content-area {
+  flex-grow: 1; /* Permet à cette zone de prendre tout l'espace restant */
+  padding: 20px; /* Ajoute un padding autour du chatbox */
+  box-sizing: border-box; /* Inclut le padding dans la largeur/hauteur */
+  display: flex; /* Utilise flex pour centrer le chatbox si nécessaire */
+  justify-content: center; /* Centre horizontalement le chatbox */
+  align-items: center; /* Centre verticalement le chatbox */
+  /* Tu peux ajouter un fond spécifique pour cette zone si tu le souhaites,
+     mais le fond du body sera visible si tu ne mets rien */
+  background-color: #f0f2f5; /* Un fond légèrement différent pour cette zone */
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+}

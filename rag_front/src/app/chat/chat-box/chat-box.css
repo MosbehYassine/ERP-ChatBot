@@ -1,0 +1,441 @@
+/* Variables CSS modernisées */
+:root {
+  --primary-color: #012a5b;
+  --secondary-color: #ff8c00;
+  --user-message-bg: #007bff;
+  --bot-message-bg: #f1f3f5;
+  --user-message-text: #ffffff;
+  --bot-message-text: #333333;
+  --chat-bg: #ffffff;
+  --header-bg: linear-gradient(135deg, #012a5b, #034a8f);
+  --input-bg: #ffffff;
+  --shadow-light: rgba(0, 0, 0, 0.08);
+  --shadow-medium: rgba(0, 0, 0, 0.15);
+  --shadow-strong: rgba(0, 0, 0, 0.25);
+}
+
+/* Styles généraux du conteneur de chat */
+.chat-container {
+   max-width:  700px; /* Important: la chatbox prendra la largeur max disponible dans content-area */
+  width: 95%; /* Ou une valeur fixe si vous voulez qu'elle soit plus petite que 100% */
+  height: 90vh; /* Garde une hauteur fixe relative à la vue */
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* Ajoutez ceci pour qu'elle puisse se compresser si nécessaire */
+  min-width:  700px; 
+}
+
+/* Header amélioré */
+.chat-header {
+  background:linear-gradient(135deg, #012a5b, #034a8f);;
+  color: white;
+  padding: 20px 25px;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.chat-header h2 {
+  margin: 0;
+  font-size: 1.4em;
+  font-weight: 600;
+}
+
+.chat-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9em;
+  opacity: 0.9;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background: #4ade80;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Fenêtre de chat */
+.chat-window {
+  flex-grow: 1;
+  padding: 20px;
+  overflow-y: auto;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Message de bienvenue */
+.welcome-message {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.welcome-content {
+  text-align: center;
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.welcome-icon {
+  font-size: 3em;
+  margin-bottom: 16px;
+}
+
+.welcome-content h3 {
+  margin: 0 0 8px 0;
+  color:#012a5b;
+}
+
+.welcome-content p {
+  margin: 0;
+  color: #666;
+  font-size: 1.1em;
+}
+
+/* Conteneur des bulles de message */
+.message-bubble {
+  display: flex;
+  gap: 12px;
+  max-width: 70%;
+  animation: messageAppear 0.3s ease-out;
+}
+
+@keyframes messageAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Messages utilisateur (à droite) */
+.user-message {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.user-message .message-content {
+  background: var(--user-message-bg);
+  color: var(--user-message-text);
+  border-radius: 18px 18px 4px 18px;
+}
+
+/* Messages bot (à gauche) */
+.bot-message {
+  align-self: flex-start;
+}
+
+.bot-message .message-content {
+  background:#f1f3f5;
+  color: var(--bot-message-text);
+  border-radius: 18px 18px 18px 4px;
+  border: 1px solid #e9ecef;
+}
+
+/* Contenu du message */
+.message-content {
+  padding: 12px 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  position: relative;
+}
+
+.message-text {
+  margin-bottom: 4px;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.message-time {
+  font-size: 0.75em;
+  opacity: 0.7;
+  text-align: right;
+}
+
+.bot-message .message-time {
+  text-align: left;
+}
+
+/* Avatar */
+.message-avatar {
+  display: flex;
+  align-items: flex-end;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9em;
+}
+
+.user-avatar {
+  background: var(--user-message-bg);
+}
+
+.bot-avatar {
+  background:  #ff8c00;
+}
+
+/* Scrollbar personnalisée */
+.chat-window::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-window::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-window::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 10px;
+}
+
+.chat-window::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Formulaire d'envoi */
+.message-form {
+  padding: 20px 25px;
+  background: white;
+  border-top: 1px solid #e9ecef;
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+}
+
+.input-container {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+input[type="text"] {
+  flex-grow: 1;
+  padding: 14px 20px;
+  border: 2px solid #e9ecef;
+  border-radius: 25px;
+  font-size: 1em;
+  background: #ffffff;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+input[type="text"]:focus {
+  border-color:  #ff8c00;
+  box-shadow: 0 0 0 3px rgba(255, 140, 0, 0.1);
+}
+
+.send-button {
+  background:  #ff8c00;
+  color: white;
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2em;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(255, 140, 0, 0.3);
+}
+
+.send-button:hover:not(:disabled) {
+  background: #e67e00;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(255, 140, 0, 0.4);
+}
+
+.send-button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .chat-container {
+    width: 100%;
+    height: 100vh;
+    border-radius: 0;
+  }
+  
+  .message-bubble {
+    max-width: 85%;
+  }
+  
+  .chat-header {
+    border-radius: 0;
+  }
+  
+  .message-form {
+    border-radius: 0;
+  }
+}
+.chat-container {
+  border: 2px solid #e9ecef;
+  position: relative;
+}
+
+/* Effet de profondeur supplémentaire */
+.chat-container::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(135deg, #012a5b, #ff8c00, #034a8f);
+  border-radius: 18px;
+  z-index: -1;
+  opacity: 0.1;
+}
+
+/* Contour pour les messages utilisateur */
+.user-message .message-content {
+  border: 1.5px solid rgba(0, 123, 255, 0.2);
+  box-shadow: 
+    0 2px 8px varrgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(0, 123, 255, 0.1) inset;
+}
+
+/* Contour pour les messages bot */
+.bot-message .message-content {
+  border: 1.5px solid rgba(255, 140, 0, 0.2);
+  box-shadow: 
+    0 2px 8px varrgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(255, 140, 0, 0.1) inset;
+}
+
+/* Effet de surbrillance au survol des messages */
+.message-bubble:hover .message-content {
+  transform: translateY(-1px);
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(255, 140, 0, 0.2) inset;
+  transition: all 0.2s ease;
+}
+.details-btn {
+  background:black;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 0.85em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.details-btn:hover {
+  background: #e67e00;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.chunks-list {
+  margin-top: 8px;
+  padding-left: 12px;
+  border-left: 2px solid rgba(0, 0, 0, 0.1);
+}
+
+.chunk-item {
+  margin-bottom: 8px;
+  background: #f9f9f9;
+  padding: 8px;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+.typing-text {
+  display: inline-block;
+  white-space: pre-wrap;
+  overflow: hidden;
+  border-right: 2px solid  #ff8c00;
+  animation: typing 1.5s steps(30, end) forwards, blink 0.75s step-end infinite;
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+  100% { border-color:  #ff8c00; }
+}
+.typing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  background-color: #e0e0e0; /* Un fond léger pour l'indicateur */
+  border-radius: 15px;
+  width: fit-content;
+  max-width: 100px; /* Limite la largeur pour un look compact */
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  margin-bottom: 4px; /* Pour l'espacement avec l'heure */
+}
+
+.typing-indicator span {
+  width: 8px;
+  height: 8px;
+  background-color: #666; /* Couleur des points */
+  border-radius: 50%;
+  opacity: 0.4;
+  animation: bounce 1.4s infinite ease-in-out;
+}
+
+.typing-indicator span:nth-child(2) {
+  animation-delay: 0.2s; /* Décalage pour le deuxième point */
+}
+
+.typing-indicator span:nth-child(3) {
+  animation-delay: 0.4s; /* Décalage pour le troisième point */
+}
+
+@keyframes bounce {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-8px);
+    opacity: 1;
+  }
+}
+
+/* Assurez-vous que le message-content du bot a une largeur suffisante pour les points */
+.bot-message .message-content {
+  /* Si le typing indicator est le seul contenu, il doit être aligné à gauche */
+  text-align: left;
+}

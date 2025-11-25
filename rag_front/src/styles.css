@@ -1,0 +1,29 @@
+/* src/styles.css */
+@import "../node_modules/@fortawesome/fontawesome-free/css/all.min.css";
+
+
+/* ===== HTML & Body ===== */
+html, body {
+  height: 100%;
+  margin: 0; /* custom-theme.scss fait déjà margin: 0, mais c'est bien de le garder ici aussi */
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, sans-serif; /* Ou Roboto si c'est ton thème Material */
+  
+  /* C'est le fond global de TA PAGE, visible derrière le main-layout si le main-layout
+     n'a pas de fond ou est transparent. Je recommande un fond simple ici. */
+  background-color: #f0f0f0; /* Un gris très clair */
+  /* OU si tu veux un dégradé global derrière le layout: */
+  /* background: linear-gradient(135deg, #fafafa, #d48309); */
+
+  overflow-x: hidden;
+}
+
+/* RETIRE ce bloc entier, car il centre TOUT le contenu du body.
+   C'est ton "main-layout" qui doit gérer l'agencement. */
+/*
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+*/

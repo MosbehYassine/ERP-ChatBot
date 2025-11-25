@@ -1,0 +1,14 @@
+// src/custom-theme.scss
+
+// ... (ton @use '@angular/material' as mat; et html @include mat.theme) ...
+
+body {
+  color-scheme: light;
+
+  // Commente ou retire ces lignes pour laisser styles.css gérer le fond global
+  // background-color: var(--mat-sys-surface);
+  // color: var(--mat-sys-on-surface);
+
+  font: var(--mat-sys-body-medium); // Garde la police Material si tu veux
+  margin: 0; // Garde ceci pour réinitialiser la marge du navigateur
+}

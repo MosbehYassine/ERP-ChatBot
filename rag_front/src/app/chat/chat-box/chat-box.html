@@ -1,0 +1,87 @@
+<!-- chatbox.html -->
+
+<div class="chat-container">
+  <div class="chat-header">
+    <h2>🤖 Chatbot Divalto</h2>
+    <div class="chat-status">
+      <span class="status-dot"></span>
+      <span>En ligne</span>
+    </div>
+  </div>
+
+  <!-- AJOUT: Ajoutez #chatWindow ici pour le ViewChild -->
+  <div class="chat-window" #chatWindow> 
+    <!-- Message de bienvenue -->
+    <div class="welcome-message" *ngIf="messages.length === 0">
+      <div class="welcome-content">
+        <div class="welcome-icon">🤖</div>
+        <h3>Bonjour ! Je suis votre assistant Divalto</h3>
+        <p>Comment puis-je vous aider aujourd'hui ?</p>
+      </div>
+    </div>
+
+    <!-- Messages de la conversation -->
+    <div *ngFor="let msg of messages" class="message-bubble"
+         [ngClass]="{'user-message': msg.role === 'user', 'bot-message': msg.role === 'assistant'}">
+
+      <div class="message-avatar">
+        <div class="avatar" [ngClass]="msg.role === 'user' ? 'user-avatar' : 'bot-avatar'">
+          {{ msg.role === 'user' ? '👤' : '🤖' }}
+        </div>
+      </div>
+
+      <div class="message-content">
+        <!-- Condition pour afficher les points de suspension -->
+        <ng-container *ngIf="msg.role === 'assistant' && msg.typing">
+          <div class="typing-indicator">
+            <span></span><span></span><span></span>
+          </div>
+        </ng-container>
+        <!-- Affiche le contenu normal si le bot ne "tape" plus ou si c'est un message utilisateur -->
+        <ng-container *ngIf="!msg.typing || msg.role === 'user'">
+          <div class="message-text">{{ msg.content }}</div>
+        </ng-container>
+        
+        <div class="message-time">{{ msg.timestamp | date:'HH:mm' }}</div>
+
+        <!-- Bouton Voir détails (si chunks et si pas déjà affichés) -->
+        <div *ngIf="msg.role === 'assistant' && !msg.typing && msg.retrieved_chunks?.length > 0 && !msg.showDetails">
+          <button (click)="msg.showDetails = true" class="details-btn">
+            Voir détails ▼
+          </button>
+        </div>
+
+        <!-- Liste des chunks déroulante -->
+        <div *ngIf="msg.showDetails" class="chunks-list">
+          <div *ngFor="let chunk of msg.retrieved_chunks" class="chunk-item">
+            <h4>{{ chunk.titre }}</h4>
+            <p>{{ chunk.texte }}</p>
+            <small>📄 {{ chunk.source_file }} | 🔎 Score: {{ chunk.score | number:'1.2-2' }}</small>
+          </div>
+
+          <!-- Bouton Masquer détails en bas -->
+          <div>
+            <button (click)="msg.showDetails = false" class="details-btn">
+              Masquer détails ▲
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <form (ngSubmit)="sendMessage()" class="message-form">
+    <div class="input-container">
+      <input type="text" 
+             [(ngModel)]="message" 
+             name="message" 
+             placeholder="Tapez votre message ici..." 
+             required
+             #messageInput>
+      <button type="submit" class="send-button" [disabled]="!message.trim()">
+        <i class="fas fa-paper-plane"></i>
+      </button>
+    </div>
+  </form>
+</div>

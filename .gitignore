@@ -1,0 +1,18 @@
+# --- Ignorer environnements Python ---
+rag-env/
+venv/
+.env/
+__pycache__/
+
+# --- Ignorer tests locaux ---
+tests/
+
+# --- Fichiers inutiles ---
+*.txt
+*.index
+
+# --- Ignorer db sqlite si jamais (facultatif mais conseillé) ---
+rag_app/db.sqlite3
+
+# --- Ignorer fichiers cachés Windows ---
+Thumbs.db

@@ -1,0 +1,38 @@
+<div class="sidenav" [ngClass]="isSidebarCollapsed ? 'sidenav-collapsed' : ''">
+  <div class="logo-container">
+    <button class="logo" (click)="toggleCollapse()">
+      <i class="fas fa-bars"></i>
+    </button>
+    @if (!isSidebarCollapsed) {
+    <div class="logo-text">Chat App</div>
+    <button class="btn-close" (click)="closeSidebar()">
+      <i class="fas fa-times close-icon"></i>
+    </button>
+    }
+  </div>
+
+  <div class="sidenav-nav">
+    <!-- Bouton Nouvelle conversation -->
+    <li class="sidenav-nav-item">
+      <a class="sidenav-nav-link" (click)="createConversation()">
+        <i class="sidenav-link-icon fas fa-plus"></i>
+        @if (!isSidebarCollapsed) {
+        <span class="sidenav-link-text">Nouvelle conversation</span>
+        }
+      </a>
+    </li>
+
+    <!-- Liste des conversations -->
+    @for (conv of conversations; track conv.id) {
+    <li class="sidenav-nav-item">
+      <a class="sidenav-nav-link" (click)="openConversation(conv.id)"
+         [class.active]="conv.id === activeConversationId">
+        <i class="sidenav-link-icon fas fa-comment"></i>
+        @if (!isSidebarCollapsed) {
+        <span class="sidenav-link-text">{{ conv.title || "Sans titre" }}</span>
+        }
+      </a>
+    </li>
+    }
+  </div>
+</div>
