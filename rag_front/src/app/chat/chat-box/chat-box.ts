@@ -23,7 +23,7 @@ export class ChatBoxComponent implements OnInit, OnDestroy {
   // AJOUT: Pour scroller automatiquement vers le bas
   @ViewChild('chatWindow', { static: false }) private chatWindow!: ElementRef;
 
-  constructor(private chatService: ChatService, private route: ActivatedRoute) {}
+  constructor(private chatService: ChatService, private route: ActivatedRoute) { }
 
   ngOnInit(): void {
     this.routeSub = this.route.paramMap.subscribe(params => {
@@ -55,9 +55,18 @@ export class ChatBoxComponent implements OnInit, OnDestroy {
 
     this.chatService.getMessages(this.conversationId).subscribe({
       next: (res) => {
-        this.messages = res;
+        // Map messages and restore feedback status if it exists
+        this.messages = res.map((msg: any) => ({
+          ...msg,
+          // If feedback exists, mark as submitted and store the type
+          feedbackSubmitted: msg.feedback ? true : false,
+          feedbackType: msg.feedback?.feedback_type || null,
+          // Load reasoning from API (now available via serializer)
+          reasoning: msg.reasoning || "",
+          showReasoning: false
+        }));
         // AJOUT: Scroller après le chargement des messages initiaux
-        setTimeout(() => this.scrollToBottom(), 100); 
+        setTimeout(() => this.scrollToBottom(), 100);
       },
       error: (err) => console.error(err)
     });
@@ -72,8 +81,8 @@ export class ChatBoxComponent implements OnInit, OnDestroy {
     this.message = ''; // Vider le champ immédiatement
 
     // 1. Ajouter le message utilisateur immédiatement
-    this.messages.push({ 
-      role: "user", 
+    this.messages.push({
+      role: "user",
       content: question,
       timestamp: new Date()
     });
@@ -102,11 +111,14 @@ export class ChatBoxComponent implements OnInit, OnDestroy {
           const receivedContent = res.response || "";
 
           // Mettre à jour le message d'attente directement au lieu d'en créer un nouveau
+          this.messages[index].id = res.message_id;  // Store ID for feedback
           this.messages[index].fullContent = receivedContent;
           this.messages[index].retrieved_chunks = res.retrieved_chunks || [];
+          this.messages[index].reasoning = res.reasoning || "";  // Chain of Thought reasoning
           this.messages[index].showDetails = false;
+          this.messages[index].showReasoning = false;  // Collapsed by default
           // IMPORTANT: Désactivez 'typing' après l'animation ou si pas d'animation de texte
-          this.messages[index].typing = false; 
+          this.messages[index].typing = false;
 
           // Votre animation "typing" caractère par caractère existante
           let i = 0;
@@ -147,8 +159,8 @@ export class ChatBoxComponent implements OnInit, OnDestroy {
           this.messages[index].typing = false;
           setTimeout(() => this.scrollToBottom(), 10);
         } else {
-          this.messages.push({ 
-            role: "assistant", 
+          this.messages.push({
+            role: "assistant",
             content: "Erreur : " + (err.error?.detail || err.message || "Une erreur est survenue."),
             showDetails: false,
             retrieved_chunks: [],
@@ -163,5 +175,21 @@ export class ChatBoxComponent implements OnInit, OnDestroy {
 
   toggleDetails(msg: any) {
     msg.showDetails = !msg.showDetails;
+  }
+
+  // Human-in-the-Loop: Submit feedback for a bot message
+  submitFeedback(msg: any, type: 'positive' | 'negative') {
+    // Prevent multiple feedback submissions
+    if (!msg.id || msg.feedbackSubmitted) return;
+
+    this.chatService.submitFeedback(msg.id, type).subscribe({
+      next: () => {
+        msg.feedbackSubmitted = true;
+        msg.feedbackType = type;
+      },
+      error: (err) => {
+        console.error('Feedback submission error:', err);
+      }
+    });
   }
 }

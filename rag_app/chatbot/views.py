@@ -6,7 +6,7 @@ from django.shortcuts import get_object_or_404
 from django.db import transaction
 from .services.title_generator import generate_conversation_title
 
-from .models import Conversation, Message, RetrievedChunk
+from .models import Conversation, Message, RetrievedChunk, MessageFeedback
 from .serializers import (
     ConversationListSerializer,
     ConversationDetailSerializer,
@@ -33,12 +33,28 @@ class AskRagAPIView(APIView):
             conv = Conversation.objects.create(user=user, title=question[:120])
 
         with transaction.atomic():
+            # Fetch conversation history BEFORE adding the new user message
+            # This gives the LLM context from previous exchanges
+            conversation_history = []
+            if conv_id:  # Only for existing conversations
+                recent_messages = conv.messages.order_by('-created_at')[:6]  # Last 6 messages
+                conversation_history = [
+                    {"role": msg.role, "content": msg.content}
+                    for msg in reversed(recent_messages)  # Oldest first for chronological order
+                ]
+            
             user_msg = Message.objects.create(conversation=conv, role="user", content=question)
-            response_text, retrieved_chunks, timings = rag_pipeline(question)
+            
+            # Pass conversation history to RAG pipeline for context memory
+            # Now returns 4 values: response, chunks, timings, reasoning (Chain of Thought)
+            response_text, retrieved_chunks, timings, reasoning = rag_pipeline(
+                question, 
+                conversation_history=conversation_history
+            )
 
             assistant_msg = Message.objects.create(
                 conversation=conv, role="assistant", content=response_text,
-                generation_info={"timings": timings}
+                generation_info={"timings": timings, "reasoning": reasoning}
             )
 
             for rc in retrieved_chunks:
@@ -53,7 +69,9 @@ class AskRagAPIView(APIView):
 
         return Response({
     "conversation_id": conv.id,
+    "message_id": assistant_msg.id,  # Added for Human-in-the-Loop feedback
     "response": response_text,
+    "reasoning": reasoning,  # Chain of Thought reasoning steps
     "timings": timings,
     "retrieved_chunks": [
         {
@@ -160,3 +178,42 @@ class ConversationTitleAPIView(APIView):
         conversation.save(update_fields=["title", "updated_at"])
 
         return Response({"conversation_id": conversation.id, "title": title}, status=status.HTTP_200_OK)
+
+
+class MessageFeedbackAPIView(APIView):
+    """
+    Submit feedback (👍/👎) for a bot message.
+    Used for Human-in-the-Loop learning to improve responses over time.
+    """
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, message_id):
+        # Only allow feedback on assistant messages that belong to the user
+        message = get_object_or_404(
+            Message, 
+            id=message_id, 
+            conversation__user=request.user,
+            role='assistant'
+        )
+        
+        feedback_type = request.data.get('feedback_type')
+        if feedback_type not in ['positive', 'negative']:
+            return Response(
+                {"detail": "feedback_type must be 'positive' or 'negative'"}, 
+                status=status.HTTP_400_BAD_REQUEST
+            )
+        
+        # Create or update feedback (one feedback per message)
+        feedback, created = MessageFeedback.objects.update_or_create(
+            message=message,
+            defaults={
+                'feedback_type': feedback_type,
+                'comment': request.data.get('comment', '')
+            }
+        )
+        
+        return Response({
+            "message_id": message_id,
+            "feedback_type": feedback_type,
+            "created": created
+        }, status=status.HTTP_201_CREATED if created else status.HTTP_200_OK)

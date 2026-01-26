@@ -86,14 +86,15 @@ WSGI_APPLICATION = 'rag_app.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
+# Database - MySQL Configuration
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.mysql',   # moteur mysql
-        'NAME': 'ProjetDjangoDB',              # nom de ta base déjà créée
-        'USER': 'root',                        # ton utilisateur MySQL
-        'PASSWORD': 'root',        # ton mot de passe
-        'HOST': '127.0.0.1',                   # ou 'localhost'
-        'PORT': '3306',                        # port MySQL par défaut
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'ProjetDjangoDB',
+        'USER': 'root',
+        'PASSWORD': '',  # XAMPP default (empty)
+        'HOST': '127.0.0.1',
+        'PORT': '3306',
     }
 }
 
@@ -140,19 +141,23 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 AUTH_USER_MODEL = "users.User"
-# Chemins pour tes fichiers FAISS / mapping / modèle
-RAG_BASE_DIR = r"C:\Users\USER\Desktop\RAG"  # ou utilise os.path.join(BASE_DIR, "rag_files")
+
+# RAG Configuration - Updated paths
+RAG_BASE_DIR = os.path.join(BASE_DIR, "rag_files")  # Local directory for RAG files
 RAG_FAISS_INDEX = os.path.join(RAG_BASE_DIR, "faiss_index_bge_m3_top200.index")
 RAG_MAPPING_JSON = os.path.join(RAG_BASE_DIR, "mapping_top200.json")
 RAG_EMBEDDING_MODEL = "BAAI/bge-m3"
-RAG_LLAMA_MODEL_PATH = r"C:/models/mistral-gguf/mistral-7b-instruct-v0.2-f16.gguf"
-
+# Using available llava-med model
+RAG_LLAMA_MODEL_PATH = os.path.join(RAG_BASE_DIR, "mistral-7b-instruct-v0.2.Q4_K_M.gguf")
 # Optionnel : limite taille réponse, nombre de chunks
 RAG_DEFAULT_K = 3
 RAG_MAX_RESPONSE_TOKENS = 1000
 
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:4200",
+    "http://127.0.0.1:4200",
+    "http://localhost:1791", # The origin showing in your error
+    "http://127.0.0.1:1791",
 ]
 
 SIMPLE_JWT = {

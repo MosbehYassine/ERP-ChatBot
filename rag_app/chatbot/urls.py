@@ -6,7 +6,8 @@ from .views import (
     MessageListAPIView,
     MessageCreateAPIView,
     ConversationCleanupAPIView,
-    ConversationTitleAPIView
+    ConversationTitleAPIView,
+    MessageFeedbackAPIView
     )
 
 urlpatterns = [
@@ -17,4 +18,6 @@ urlpatterns = [
     path("conversations/<int:conversation_id>/messages/", MessageListAPIView.as_view(), name="message-list"),
     path("conversations/<int:conversation_id>/messages/create/", MessageCreateAPIView.as_view(), name="message-create"),
     path("conversations/<int:conversation_id>/generate-title/", ConversationTitleAPIView.as_view(), name="conversation-generate-title"),
+    # Human-in-the-Loop feedback endpoint
+    path("messages/<int:message_id>/feedback/", MessageFeedbackAPIView.as_view(), name="message-feedback"),
 ]

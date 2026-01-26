@@ -16,9 +16,12 @@
 
 /* Styles généraux du conteneur de chat */
 .chat-container {
-   max-width:  700px; /* Important: la chatbox prendra la largeur max disponible dans content-area */
-  width: 95%; /* Ou une valeur fixe si vous voulez qu'elle soit plus petite que 100% */
-  height: 90vh; /* Garde une hauteur fixe relative à la vue */
+  max-width: 700px;
+  /* Important: la chatbox prendra la largeur max disponible dans content-area */
+  width: 95%;
+  /* Ou une valeur fixe si vous voulez qu'elle soit plus petite que 100% */
+  height: 90vh;
+  /* Garde une hauteur fixe relative à la vue */
   background-color: #ffffff;
   border-radius: 16px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
@@ -27,12 +30,13 @@
   flex-direction: column;
   overflow: hidden;
   /* Ajoutez ceci pour qu'elle puisse se compresser si nécessaire */
-  min-width:  700px; 
+  min-width: 700px;
 }
 
 /* Header amélioré */
 .chat-header {
-  background:linear-gradient(135deg, #012a5b, #034a8f);;
+  background: linear-gradient(135deg, #012a5b, #034a8f);
+  ;
   color: white;
   padding: 20px 25px;
   border-top-left-radius: 16px;
@@ -66,8 +70,15 @@
 }
 
 @keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
 }
 
 /* Fenêtre de chat */
@@ -104,7 +115,7 @@
 
 .welcome-content h3 {
   margin: 0 0 8px 0;
-  color:#012a5b;
+  color: #012a5b;
 }
 
 .welcome-content p {
@@ -126,6 +137,7 @@
     opacity: 0;
     transform: translateY(10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -150,7 +162,7 @@
 }
 
 .bot-message .message-content {
-  background:#f1f3f5;
+  background: #f1f3f5;
   color: var(--bot-message-text);
   border-radius: 18px 18px 18px 4px;
   border: 1px solid #e9ecef;
@@ -200,7 +212,7 @@
 }
 
 .bot-avatar {
-  background:  #ff8c00;
+  background: #ff8c00;
 }
 
 /* Scrollbar personnalisée */
@@ -248,12 +260,12 @@ input[type="text"] {
 }
 
 input[type="text"]:focus {
-  border-color:  #ff8c00;
+  border-color: #ff8c00;
   box-shadow: 0 0 0 3px rgba(255, 140, 0, 0.1);
 }
 
 .send-button {
-  background:  #ff8c00;
+  background: #ff8c00;
   color: white;
   border: none;
   width: 50px;
@@ -288,19 +300,20 @@ input[type="text"]:focus {
     height: 100vh;
     border-radius: 0;
   }
-  
+
   .message-bubble {
     max-width: 85%;
   }
-  
+
   .chat-header {
     border-radius: 0;
   }
-  
+
   .message-form {
     border-radius: 0;
   }
 }
+
 .chat-container {
   border: 2px solid #e9ecef;
   position: relative;
@@ -323,7 +336,7 @@ input[type="text"]:focus {
 /* Contour pour les messages utilisateur */
 .user-message .message-content {
   border: 1.5px solid rgba(0, 123, 255, 0.2);
-  box-shadow: 
+  box-shadow:
     0 2px 8px varrgba(0, 0, 0, 0.08),
     0 0 0 1px rgba(0, 123, 255, 0.1) inset;
 }
@@ -331,7 +344,7 @@ input[type="text"]:focus {
 /* Contour pour les messages bot */
 .bot-message .message-content {
   border: 1.5px solid rgba(255, 140, 0, 0.2);
-  box-shadow: 
+  box-shadow:
     0 2px 8px varrgba(0, 0, 0, 0.08),
     0 0 0 1px rgba(255, 140, 0, 0.1) inset;
 }
@@ -339,13 +352,14 @@ input[type="text"]:focus {
 /* Effet de surbrillance au survol des messages */
 .message-bubble:hover .message-content {
   transform: translateY(-1px);
-  box-shadow: 
+  box-shadow:
     0 4px 12px rgba(0, 0, 0, 0.15),
     0 0 0 1px rgba(255, 140, 0, 0.2) inset;
   transition: all 0.2s ease;
 }
+
 .details-btn {
-  background:black;
+  background: black;
   color: white;
   border: none;
   padding: 6px 12px;
@@ -376,58 +390,80 @@ input[type="text"]:focus {
   border-radius: 8px;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
 }
+
 .typing-text {
   display: inline-block;
   white-space: pre-wrap;
   overflow: hidden;
-  border-right: 2px solid  #ff8c00;
+  border-right: 2px solid #ff8c00;
   animation: typing 1.5s steps(30, end) forwards, blink 0.75s step-end infinite;
 }
 
 @keyframes typing {
-  from { width: 0 }
-  to { width: 100% }
+  from {
+    width: 0
+  }
+
+  to {
+    width: 100%
+  }
 }
 
 @keyframes blink {
-  50% { border-color: transparent; }
-  100% { border-color:  #ff8c00; }
+  50% {
+    border-color: transparent;
+  }
+
+  100% {
+    border-color: #ff8c00;
+  }
 }
+
 .typing-indicator {
   display: flex;
   align-items: center;
   gap: 4px;
   padding: 8px 12px;
-  background-color: #e0e0e0; /* Un fond léger pour l'indicateur */
+  background-color: #e0e0e0;
+  /* Un fond léger pour l'indicateur */
   border-radius: 15px;
   width: fit-content;
-  max-width: 100px; /* Limite la largeur pour un look compact */
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-  margin-bottom: 4px; /* Pour l'espacement avec l'heure */
+  max-width: 100px;
+  /* Limite la largeur pour un look compact */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  margin-bottom: 4px;
+  /* Pour l'espacement avec l'heure */
 }
 
 .typing-indicator span {
   width: 8px;
   height: 8px;
-  background-color: #666; /* Couleur des points */
+  background-color: #666;
+  /* Couleur des points */
   border-radius: 50%;
   opacity: 0.4;
   animation: bounce 1.4s infinite ease-in-out;
 }
 
 .typing-indicator span:nth-child(2) {
-  animation-delay: 0.2s; /* Décalage pour le deuxième point */
+  animation-delay: 0.2s;
+  /* Décalage pour le deuxième point */
 }
 
 .typing-indicator span:nth-child(3) {
-  animation-delay: 0.4s; /* Décalage pour le troisième point */
+  animation-delay: 0.4s;
+  /* Décalage pour le troisième point */
 }
 
 @keyframes bounce {
-  0%, 80%, 100% {
+
+  0%,
+  80%,
+  100% {
     transform: translateY(0);
     opacity: 0.4;
   }
+
   40% {
     transform: translateY(-8px);
     opacity: 1;
@@ -438,4 +474,122 @@ input[type="text"]:focus {
 .bot-message .message-content {
   /* Si le typing indicator est le seul contenu, il doit être aligné à gauche */
   text-align: left;
+}
+
+/* Human-in-the-Loop: Feedback buttons styles */
+.feedback-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.feedback-btn {
+  background: transparent;
+  border: 1.5px solid #ddd;
+  border-radius: 20px;
+  padding: 6px 14px;
+  cursor: pointer;
+  font-size: 1.1em;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feedback-btn:hover:not(:disabled) {
+  transform: scale(1.15);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.feedback-btn.positive:hover:not(:disabled) {
+  background: #d4edda;
+  border-color: #28a745;
+}
+
+.feedback-btn.negative:hover:not(:disabled) {
+  background: #f8d7da;
+  border-color: #dc3545;
+}
+
+.feedback-btn.selected.positive {
+  background: #28a745;
+  border-color: #28a745;
+  color: white;
+}
+
+.feedback-btn.selected.negative {
+  background: #dc3545;
+  border-color: #dc3545;
+  color: white;
+}
+
+.feedback-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+  transform: none;
+}
+
+.feedback-thanks {
+  font-size: 0.85em;
+  color: #28a745;
+  font-weight: 500;
+  margin-left: 4px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Chain of Thought: Reasoning section styles */
+.reasoning-section {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.reasoning-btn {
+  background: linear-gradient(135deg, #6b46c1, #805ad5);
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 15px;
+  font-size: 0.85em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(107, 70, 193, 0.3);
+}
+
+.reasoning-btn:hover {
+  background: linear-gradient(135deg, #553c9a, #6b46c1);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(107, 70, 193, 0.4);
+}
+
+.reasoning-content {
+  margin-top: 10px;
+  padding: 12px;
+  background: linear-gradient(135deg, #f8f5ff, #f0ebff);
+  border-radius: 12px;
+  border-left: 3px solid #6b46c1;
+  font-size: 0.9em;
+  color: #4a3a6a;
+  line-height: 1.5;
+  animation: fadeIn 0.3s ease;
+}
+
+.reasoning-content p {
+  margin: 0;
+  white-space: pre-wrap;
 }

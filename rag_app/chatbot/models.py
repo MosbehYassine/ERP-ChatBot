@@ -34,3 +34,30 @@ class RetrievedChunk(models.Model):
 
     def __str__(self):
         return self.titre[:80]
+
+
+class MessageFeedback(models.Model):
+    """
+    Stores user feedback on assistant messages.
+    Used for Human-in-the-Loop learning to improve responses over time.
+    """
+    FEEDBACK_CHOICES = [
+        ('positive', 'Positive'),  # 👍
+        ('negative', 'Negative'),  # 👎
+    ]
+    
+    message = models.OneToOneField(
+        Message, 
+        on_delete=models.CASCADE, 
+        related_name='feedback'
+    )
+    feedback_type = models.CharField(max_length=10, choices=FEEDBACK_CHOICES)
+    comment = models.TextField(blank=True, null=True)  # Optional user comment for detailed feedback
+    created_at = models.DateTimeField(auto_now_add=True)
+    
+    class Meta:
+        verbose_name = "Message Feedback"
+        verbose_name_plural = "Message Feedbacks"
+    
+    def __str__(self):
+        return f"{self.feedback_type} on Message #{self.message_id}"

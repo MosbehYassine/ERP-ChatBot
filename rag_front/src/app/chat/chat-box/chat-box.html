@@ -10,7 +10,7 @@
   </div>
 
   <!-- AJOUT: Ajoutez #chatWindow ici pour le ViewChild -->
-  <div class="chat-window" #chatWindow> 
+  <div class="chat-window" #chatWindow>
     <!-- Message de bienvenue -->
     <div class="welcome-message" *ngIf="messages.length === 0">
       <div class="welcome-content">
@@ -22,7 +22,7 @@
 
     <!-- Messages de la conversation -->
     <div *ngFor="let msg of messages" class="message-bubble"
-         [ngClass]="{'user-message': msg.role === 'user', 'bot-message': msg.role === 'assistant'}">
+      [ngClass]="{'user-message': msg.role === 'user', 'bot-message': msg.role === 'assistant'}">
 
       <div class="message-avatar">
         <div class="avatar" [ngClass]="msg.role === 'user' ? 'user-avatar' : 'bot-avatar'">
@@ -41,7 +41,7 @@
         <ng-container *ngIf="!msg.typing || msg.role === 'user'">
           <div class="message-text">{{ msg.content }}</div>
         </ng-container>
-        
+
         <div class="message-time">{{ msg.timestamp | date:'HH:mm' }}</div>
 
         <!-- Bouton Voir détails (si chunks et si pas déjà affichés) -->
@@ -67,18 +67,39 @@
           </div>
         </div>
 
+        <!-- Chain of Thought: Reasoning display section -->
+        <div *ngIf="msg.role === 'assistant' && !msg.typing && msg.reasoning" class="reasoning-section">
+          <button (click)="msg.showReasoning = !msg.showReasoning" class="reasoning-btn">
+            🧠 {{ msg.showReasoning ? 'Masquer' : 'Voir' }} le raisonnement
+          </button>
+          <div *ngIf="msg.showReasoning" class="reasoning-content">
+            <p>{{ msg.reasoning }}</p>
+          </div>
+        </div>
+
+        <!-- Human-in-the-Loop: Feedback buttons for bot messages -->
+        <div *ngIf="msg.role === 'assistant' && !msg.typing && msg.id" class="feedback-buttons">
+          <button (click)="submitFeedback(msg, 'positive')" [disabled]="msg.feedbackSubmitted"
+            [class.selected]="msg.feedbackType === 'positive'" class="feedback-btn positive"
+            title="Cette réponse était utile">
+            👍
+          </button>
+          <button (click)="submitFeedback(msg, 'negative')" [disabled]="msg.feedbackSubmitted"
+            [class.selected]="msg.feedbackType === 'negative'" class="feedback-btn negative"
+            title="Cette réponse n'était pas utile">
+            👎
+          </button>
+          <span *ngIf="msg.feedbackSubmitted" class="feedback-thanks">Merci !</span>
+        </div>
+
       </div>
     </div>
   </div>
 
   <form (ngSubmit)="sendMessage()" class="message-form">
     <div class="input-container">
-      <input type="text" 
-             [(ngModel)]="message" 
-             name="message" 
-             placeholder="Tapez votre message ici..." 
-             required
-             #messageInput>
+      <input type="text" [(ngModel)]="message" name="message" placeholder="Tapez votre message ici..." required
+        #messageInput>
       <button type="submit" class="send-button" [disabled]="!message.trim()">
         <i class="fas fa-paper-plane"></i>
       </button>
