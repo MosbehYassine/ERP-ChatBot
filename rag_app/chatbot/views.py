@@ -33,11 +33,32 @@ class AskRagAPIView(APIView):
             conv = Conversation.objects.create(user=user, title=question[:120])
 
         with transaction.atomic():
-            # Fetch conversation history BEFORE adding the new user message
-            # This gives the LLM context from previous exchanges
+            # ═══════════════════════════════════════════════════════════════
+            # IMPROVED SESSION MEMORY: Sliding Window + Progressive Summarization
+            # - Always includes last 10 messages (instead of 6)
+            # - Creates summaries every 10 messages for long-term context
+            # - Uses chained summaries for "infinite memory" effect
+            # ═══════════════════════════════════════════════════════════════
+            from .services.summarization_service import (
+                should_create_summary, 
+                create_and_store_summary,
+            )
+            
             conversation_history = []
+            conversation_summary = None
+            
             if conv_id:  # Only for existing conversations
-                recent_messages = conv.messages.order_by('-created_at')[:6]  # Last 6 messages
+                # 1. Check if we need to create a new summary (every 10 messages)
+                if should_create_summary(conv):
+                    create_and_store_summary(conv)
+                
+                # 2. Get the latest summary for long-term context
+                latest_summary = conv.summaries.first()  # Ordered by -created_at
+                if latest_summary:
+                    conversation_summary = latest_summary.summary_text
+                
+                # 3. Get recent messages (last 10 instead of 6)
+                recent_messages = conv.messages.order_by('-created_at')[:10]
                 conversation_history = [
                     {"role": msg.role, "content": msg.content}
                     for msg in reversed(recent_messages)  # Oldest first for chronological order
@@ -45,11 +66,12 @@ class AskRagAPIView(APIView):
             
             user_msg = Message.objects.create(conversation=conv, role="user", content=question)
             
-            # Pass conversation history to RAG pipeline for context memory
+            # Pass conversation history AND summary to RAG pipeline for full context memory
             # Now returns 4 values: response, chunks, timings, reasoning (Chain of Thought)
             response_text, retrieved_chunks, timings, reasoning = rag_pipeline(
                 question, 
-                conversation_history=conversation_history
+                conversation_history=conversation_history,
+                conversation_summary=conversation_summary  # NEW: pass summary for long-term context
             )
 
             assistant_msg = Message.objects.create(
@@ -211,6 +233,24 @@ class MessageFeedbackAPIView(APIView):
                 'comment': request.data.get('comment', '')
             }
         )
+        
+        # FEATURE I: Update Semantic Cache based on feedback
+        # Find the user question that prompted this answer
+        try:
+            previous_msg = Message.objects.filter(
+                conversation=message.conversation,
+                id__lt=message.id,
+                role='user'
+            ).order_by('-id').first()
+            
+            if previous_msg:
+                from .services.semantic_cache_service import update_cache_feedback
+                is_positive = (feedback_type == 'positive')
+                updated = update_cache_feedback(previous_msg.content, is_positive)
+                if updated:
+                    print(f"Cache updated for question: {previous_msg.content[:30]}...")
+        except Exception as e:
+            print(f"Failed to update cache feedback: {e}")
         
         return Response({
             "message_id": message_id,
